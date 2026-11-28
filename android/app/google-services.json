@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "89897311975",
+    "firebase_url": "https://sentinel-a631b-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "sentinel-a631b",
+    "storage_bucket": "sentinel-a631b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:89897311975:android:6be126b76d59de1ad74c42",
+        "android_client_info": {
+          "package_name": "com.example.idsapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZshp2dxCRmeOn0_-3OsGb7wMNAkOwdUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:89897311975:android:fced14d17c8fe413d74c42",
+        "android_client_info": {
+          "package_name": "com.example.sentinel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZshp2dxCRmeOn0_-3OsGb7wMNAkOwdUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
