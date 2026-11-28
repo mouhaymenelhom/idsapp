@@ -18,7 +18,7 @@ class IdsController extends ChangeNotifier {
   bool loading = false;
   String? error;
   AnalysisResult? result;
-  String filter = 'Tous'; // Tous | Normal | Attack
+  String filter = 'Tous'; // Tous | Normal | Attack | DoS | Probe | R2L | U2R
 
   static String _defaultUrl() {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
@@ -33,7 +33,10 @@ class IdsController extends ChangeNotifier {
     final r = result;
     if (r == null) return const [];
     if (filter == 'Tous') return r.rows;
-    return r.rows.where((e) => e.prediction == filter).toList();
+    if (filter == 'Normal' || filter == 'Attack') {
+      return r.rows.where((e) => e.prediction == filter).toList();
+    }
+    return r.rows.where((e) => e.attackType == filter).toList();
   }
 
   /// Importer un fichier CSV

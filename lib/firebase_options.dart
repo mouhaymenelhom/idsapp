@@ -42,13 +42,13 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyBfPNSRTL74M7vg_ox8Srzj7p8d211ATTg',
-    appId: '1:89897311975:web:a08cccfb5ed5a649d74c42',
+    appId: '1:89897311975:web:1550f69e34bc37d7d74c42',
     messagingSenderId: '89897311975',
     projectId: 'sentinel-a631b',
     authDomain: 'sentinel-a631b.firebaseapp.com',
     databaseURL: 'https://sentinel-a631b-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'sentinel-a631b.firebasestorage.app',
-    measurementId: 'G-9CTQNNKSBS',
+    measurementId: 'G-D7MJP500H7',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
@@ -59,7 +59,6 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://sentinel-a631b-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'sentinel-a631b.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAM6jWDnBMlx9NH2fS_-VEzjgJMgf1or_E',
     appId: '1:89897311975:ios:24ab5dcfa80b7568d74c42',
@@ -67,9 +66,9 @@ class DefaultFirebaseOptions {
     projectId: 'sentinel-a631b',
     databaseURL: 'https://sentinel-a631b-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'sentinel-a631b.firebasestorage.app',
+    iosClientId: '89897311975-1dagheflhuiqijv7agub1j40jjslj3im.apps.googleusercontent.com',
     iosBundleId: 'com.example.idsapp',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyAM6jWDnBMlx9NH2fS_-VEzjgJMgf1or_E',
     appId: '1:89897311975:ios:24ab5dcfa80b7568d74c42',
@@ -77,6 +76,7 @@ class DefaultFirebaseOptions {
     projectId: 'sentinel-a631b',
     databaseURL: 'https://sentinel-a631b-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'sentinel-a631b.firebasestorage.app',
+    iosClientId: '89897311975-1dagheflhuiqijv7agub1j40jjslj3im.apps.googleusercontent.com',
     iosBundleId: 'com.example.idsapp',
   );
 

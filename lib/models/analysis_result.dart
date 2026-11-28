@@ -3,8 +3,9 @@ class PredictionRow {
   final String protocol;
   final String service;
   final String flag;
-  final String prediction;
+  final String prediction; // Normal / Attack (modèle binaire)
   final double probability;
+  final String? attackType; // DoS / Probe / R2L / U2R (modèle 5 classes)
   final String? actual;
   final String? ip;
   final String? country;
@@ -17,6 +18,7 @@ class PredictionRow {
     required this.flag,
     required this.prediction,
     required this.probability,
+    this.attackType,
     this.actual,
     this.ip,
     this.country,
@@ -24,6 +26,9 @@ class PredictionRow {
   });
 
   bool get isAttack => prediction == 'Attack';
+
+  /// Texte affiché : le type d'attaque s'il est connu, sinon la prédiction binaire.
+  String get label => attackType ?? prediction;
 
   String get place {
     if (country == null) return '-';
@@ -37,6 +42,7 @@ class PredictionRow {
         flag: j['flag'],
         prediction: j['prediction'],
         probability: (j['probability'] as num).toDouble(),
+        attackType: j['attack_type'],
         actual: j['actual'],
         ip: j['ip'],
         country: j['country'],
@@ -118,6 +124,7 @@ class AnalysisResult {
   final Metrics? metrics; // seulement si le CSV contient la colonne d'étiquettes
   final GeoInfo geo;
   final List<PredictionRow> rows;
+  final Map<String, int> families; // DoS / Probe / R2L / U2R -> nombre
 
   AnalysisResult({
     required this.total,
@@ -126,6 +133,7 @@ class AnalysisResult {
     required this.metrics,
     required this.geo,
     required this.rows,
+    this.families = const {},
   });
 
   factory AnalysisResult.fromJson(Map<String, dynamic> j) => AnalysisResult(
@@ -135,5 +143,7 @@ class AnalysisResult {
         metrics: j['metrics'] == null ? null : Metrics.fromJson(j['metrics']),
         geo: GeoInfo.fromJson(j['geo']),
         rows: (j['rows'] as List).map((e) => PredictionRow.fromJson(e)).toList(),
+        families: ((j['families'] ?? {}) as Map)
+            .map((k, v) => MapEntry(k.toString(), (v as num).toInt())),
       );
 }
